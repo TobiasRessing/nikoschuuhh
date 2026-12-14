@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NikoFin &amp; SchuFi</title>
+<meta name="description" content="NikoFin und SchuFi: Monitoring und Schutzkonzepte für nicht-kommerziell genutzte Fischarten in Nord- und Ostsee, Institut für marine Ökosystem- und Fischereiwissenschaften, Universität Hamburg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a21);--ink:light-dark(#14262f,#e6eef2);--mut:light-dark(#53656f,#a5b6bf);
+--deep:light-dark(#0b3a57,#cfe3ee);--sea:#0d5c86;--foam:#e9f3f6;--band:light-dark(#f4f7f9,#15232c);--card:light-dark(#ffffff,#172a35);
+--line:light-dark(#dfe6ea,#2a404c);--acc:#0d5c86;--hl:#a8323e;--ph:light-dark(#fff1b8,#4a3d00);--phl:#d9a800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.12}
+h4{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:600;line-height:1.25}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.ph{background:var(--ph);outline:1px dashed var(--phl);border-radius:3px;padding:0 4px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);color:var(--ink);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;text-decoration:none;font-size:1.05rem}
+.brand span{color:var(--hl)}
+.brand small{display:block;font:400 .8rem "Source Sans 3",sans-serif;color:var(--mut)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{text-decoration:none;padding:10px 10px;border-radius:6px;font-size:.95rem;white-space:nowrap;opacity:.9}
+nav a:hover,nav a:focus-visible{background:var(--band);opacity:1}
+
+/* hero */
+.hero{position:relative;background:#eaf3f7;color:#14262f;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg{display:block;width:100%;height:auto;min-height:420px;max-height:78vh}
+.hero .txt{position:absolute;inset:0;display:flex;align-items:flex-start;padding-top:clamp(24px,5vw,72px);pointer-events:none}
+.hero .txt a{pointer-events:auto}
+.hero .box{max-width:640px;background:rgba(255,255,255,.86);padding:clamp(18px,2.5vw,32px);border-radius:4px;border:1px solid rgba(13,92,134,.15)}
+.hero .eyebrow{font-weight:600;color:#0d5c86;margin:0 0 10px}
+.hero h1{font-size:clamp(30px,4.2vw,50px);margin:0 0 14px;max-width:17ch;color:#0b2a3c}
+.hero p{max-width:46ch;margin:0 0 22px;font-size:clamp(16px,1.5vw,19px);color:#2c4350}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;background:#0d5c86;color:#fff;text-decoration:none;font-weight:600;margin:0 8px 8px 0}
+.btn.o{background:#fff;color:#0d5c86;border:1px solid #0d5c86}
+.hero .lbl{font:600 15px "Source Sans 3",sans-serif;fill:#0b2a3c}
+.hero .lbl2{font:400 13px "Source Sans 3",sans-serif;fill:#36505e}
+.hero .lead-ln{stroke:#0b2a3c;stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+@media(max-width:700px){.hero .txt{position:static;padding:0}.hero .box{max-width:none;border:0;border-radius:0;padding:24px 0}.hero svg{min-height:300px}}
+/* facts strip */
+.strip{background:var(--band);color:var(--ink);border-bottom:1px solid var(--line)}
+.strip .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;padding-block:26px}
+.strip b{display:block;font-family:"Source Serif 4",Georgia,serif;color:var(--sea);font-size:clamp(24px,3vw,34px)}
+.strip small{color:var(--mut)}
+
+section{padding:72px 0}
+section.alt{background:var(--band)}
+h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 10px}
+.lead{color:var(--mut);max-width:65ch;margin:0 0 36px}
+.g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.card h3{margin:0 0 6px;font-size:1.35rem}
+.kicker{color:var(--mut);font-weight:600;font-size:.9rem}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:16px 0 0;font-size:.95rem}
+dt{color:var(--mut)}dd{margin:0}
+
+.proj{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.proj .card{border-top:6px solid var(--sea)}
+.proj .card.sf{border-top-color:var(--hl)}
+
+.meth{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.meth .card{display:flex;gap:14px;align-items:flex-start}
+.meth svg{flex:0 0 44px;height:44px}
+.meth h4{margin:0 0 4px;font-size:1.05rem}
+.meth p{margin:0;font-size:.95rem;color:var(--mut)}
+
+/* team */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-12px 0 24px}
+.filters button{font:inherit;font-size:.95rem;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.filters button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.team{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.p{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;gap:14px}
+.av{flex:0 0 56px;height:56px;border-radius:50%;background:var(--band);border:1px solid var(--line);color:var(--sea);display:grid;place-items:center;font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+.p h4{margin:0;font-size:1.02rem}
+.p .r{font-size:.9rem;color:var(--mut)}
+.p .f{font-size:.92rem;margin:6px 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.t{font-size:.78rem;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--sea);color:#fff}
+.t.sf{background:var(--hl)}
+.p a{font-size:.88rem;color:var(--sea)}
+:root[data-theme=dark] .p a{color:#7cc6e0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p a{color:#7cc6e0}}
+
+.offer{border-left:4px solid var(--sea)}
+.steps{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s}
+.st{padding:20px 20px 20px 0;border-top:4px solid var(--sea)}
+.st:nth-child(n+3){border-top-color:#7fa9bf}
+.st b{font-family:"Source Serif 4",Georgia,serif;font-size:1.3rem;display:block;margin:10px 0 4px}
+.st p{margin:0;color:var(--mut);font-size:.95rem}
+
+footer{background:var(--band);color:var(--ink);border-top:1px solid var(--line);padding:48px 0;font-size:.95rem}
+footer .w{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+footer h4{color:var(--ink);margin:0 0 8px}
+footer a{color:var(--sea)}
+.draft{font-size:.85rem;color:var(--mut);margin-top:12px}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+  <a class="brand" href="#top">NikoFin <span>&amp;</span> SchuFi<small>Universität Hamburg</small></a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#projekte">Projekte</a><a href="#arbeit">Arbeitsgebiete</a><a href="#team">Team</a><a href="#angebote">Mitmachen</a><a href="#ausblick">Ausblick</a><a href="#kontakt">Kontakt</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Querschnitt durch die Nordsee: Forschungsschiff an der Oberfläche, darunter die Teilarbeiten Unterwasservideo, eDNA-Probenahme, Planktonnetz für Fischlarven, Telemetrie und Nahrungsnetzmodelle">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fafc"/><stop offset="1" stop-color="#e3eff5"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9e6"/><stop offset=".55" stop-color="#8dbcd1"/><stop offset="1" stop-color="#5f98b3"/></linearGradient>
+      <g id="fish"><path d="M0 0c14-10 34-10 46 0-12 10-32 10-46 0z"/><path d="M44 0l14-9v18z"/></g>
+    </defs>
+    <rect width="1440" height="380" fill="url(#sky)"/>
+    <rect y="372" width="1440" height="348" fill="url(#sea)"/>
+    <path d="M0 372c60-6 120-6 180 0s120 6 180 0 120-6 180 0 120 6 180 0 120-6 180 0 120 6 180 0 120-6 180 0 120 6 180 0v8H0z" fill="#a9cede"/>
+    <!-- food web in background (Nahrungsnetze & Modelle) -->
+    <g opacity=".55" stroke="#ffffff" stroke-width="1.5" fill="#ffffff" transform="translate(0 50)">
+      <path d="M180 470L260 430L330 500L260 560L180 470M260 430L260 560M330 500L420 450" fill="none"/>
+      <circle cx="180" cy="470" r="7"/><circle cx="260" cy="430" r="9"/><circle cx="330" cy="500" r="7"/><circle cx="260" cy="560" r="6"/><circle cx="420" cy="450" r="6"/>
+    </g>
+    <text class="lbl" x="150" y="662">Nahrungsnetze &amp; Modelle</text>
+    <text class="lbl2" x="150" y="680">SchuFi</text>
+    <!-- ship -->
+    <g>
+      <path d="M840 322h460l-38 56H878z" fill="#ffffff" stroke="#9fb8c5"/>
+      <path d="M878 378h384l-5 8H884z" fill="#a8323e"/>
+      <rect x="1000" y="270" width="170" height="52" rx="3" fill="#ffffff" stroke="#9fb8c5"/>
+      <rect x="1030" y="236" width="110" height="36" rx="3" fill="#f3f6f8" stroke="#9fb8c5"/>
+      <g fill="#6f93a6"><rect x="1014" y="284" width="20" height="12"/><rect x="1042" y="284" width="20" height="12"/><rect x="1070" y="284" width="20" height="12"/><rect x="1098" y="284" width="20" height="12"/><rect x="1126" y="284" width="20" height="12"/><rect x="1046" y="246" width="16" height="10"/><rect x="1070" y="246" width="16" height="10"/><rect x="1094" y="246" width="16" height="10"/></g>
+      <rect x="1082" y="198" width="5" height="40" fill="#9fb8c5"/>
+      <path d="M880 322l-28-104M918 322l-66-104" stroke="#0d5c86" stroke-width="7" stroke-linecap="round"/>
+      <path d="M852 218l-22 6" stroke="#0d5c86" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <!-- BRUV (Unterwasservideo) -->
+    <path d="M830 224V588" stroke="#40606f" stroke-width="1.5"/>
+    <g transform="translate(790 588)"><path d="M0 60L40 0l40 60z" fill="none" stroke="#0b2a3c" stroke-width="4"/><rect x="28" y="22" width="24" height="18" rx="3" fill="#0b2a3c"/><circle cx="40" cy="31" r="5" fill="#bfe6f5"/><path d="M40 40l-64 16" stroke="#0b2a3c" stroke-width="2.5"/><rect x="-36" y="50" width="14" height="10" rx="2" fill="#7a5a3a"/></g>
+    <g fill="#2f5d73" opacity=".75"><use href="#fish" transform="translate(690 610) scale(1.1)"/><use href="#fish" transform="translate(900 640) scale(-.9 .9)"/></g>
+    <path class="lead-ln" d="M870 600h70"/><text class="lbl" x="946" y="598">Unterwasservideo &amp; KI</text><text class="lbl2" x="946" y="616">NikoFin</text>
+    <!-- Niskin (eDNA) -->
+    <path d="M1200 386V470" stroke="#40606f" stroke-width="1.5"/>
+    <g transform="translate(1188 470)"><rect width="24" height="62" rx="5" fill="#f3f6f8" stroke="#40606f"/><rect x="-3" y="-2" width="30" height="7" rx="3" fill="#40606f"/><rect x="-3" y="57" width="30" height="7" rx="3" fill="#40606f"/></g>
+    <path class="lead-ln" d="M1218 500h40"/><text class="lbl" x="1264" y="498">eDNA-Probenahme</text><text class="lbl2" x="1264" y="516">NikoFin · SchuFi</text>
+    <!-- plankton net -->
+    <path d="M1300 386l-36 150" stroke="#40606f" stroke-width="1.5"/>
+    <g transform="translate(1264 536) rotate(13)"><ellipse rx="24" ry="6" fill="none" stroke="#40606f" stroke-width="3"/><path d="M-24 0L-3 84h6L24 0" fill="#ffffff" opacity=".6" stroke="#40606f"/><rect x="-6" y="82" width="12" height="13" rx="2" fill="#a8323e"/></g>
+    <path class="lead-ln" d="M1290 600h20"/><text class="lbl" x="1196" y="660">Fischeier &amp; -larven</text><text class="lbl2" x="1196" y="678">SchuFi</text>
+    <!-- telemetry -->
+    <g transform="translate(470 560)">
+      <g fill="#2f5d73"><use href="#fish" transform="scale(1.6 1.2)"/></g><circle cx="30" cy="-2" r="4" fill="#a8323e"/>
+      <path d="M40 -18a22 22 0 0 1 0 32M48 -26a34 34 0 0 1 0 48" fill="none" stroke="#0b2a3c" stroke-width="1.5" opacity=".6"/>
+    </g>
+    <g transform="translate(600 640)"><path d="M0 46V0" stroke="#40606f" stroke-width="2"/><rect x="-8" y="-14" width="16" height="22" rx="4" fill="#0b2a3c"/></g>
+    <text class="lbl" x="440" y="618">Telemetrie</text><text class="lbl2" x="440" y="636">NikoFin · SchuFi</text>
+    <path d="M0 690c200-14 380-6 560-12s360-18 560-8 220 6 320 2V720H0z" fill="#4c8199"/>
+  </svg>
+  <div class="txt"><div class="w"><div class="box">
+    <p class="eyebrow">Universität Hamburg · Institut für marine Ökosystem- und Fischereiwissenschaften</p>
+    <h1>Monitoring und Schutz nicht-kommerzieller Fischarten in Nord- und Ostsee</h1>
+    <p>Die Projekte NikoFin und SchuFi erfassen auf Forschungsfahrten Fischarten, die bislang kaum untersucht sind, und entwickeln daraus Schutzkonzepte für die deutschen Meeresschutzgebiete.</p>
+    <a class="btn" href="#projekte">Zu den Projekten</a><a class="btn o" href="#angebote">Abschlussarbeiten</a>
+  </div></div></div>
+</div>
+
+<div class="strip"><div class="w">
+  <div><b>2</b><small>Projekte, gefördert vom Bundesamt für Naturschutz</small></div>
+  <div><b>4</b><small>Schutzgebiete: Sylter Außenriff, Doggerbank, Borkum Riffgrund, Pommersche Bucht</small></div>
+  <div><b>3</b><small>Partner: Uni Hamburg, GEOMAR Kiel, Uni Rostock</small></div>
+  <div><b>bis 2029</b><small>Laufzeit von SchuFi</small></div>
+</div></div>
+
+<section id="projekte"><div class="w">
+  <h2>Zwei Projekte, ein Ziel</h2>
+  <p class="lead">Nicht-kommerziell genutzte Fischarten machen einen großen Teil der Artenvielfalt aus, werden aber kaum erfasst. NikoFin und SchuFi ändern das, mit schonenden Methoden direkt auf See.</p>
+  <div class="proj">
+    <article class="card">
+      <div class="kicker">Nordsee · Monitoring</div>
+      <h3>NikoFin</h3>
+      <p>NikoFin bewertet die Fischgemeinschaften der Nordsee mit Blick auf Arten, die in der Fischerei keine Rolle spielen. Mit beköderten Unterwasser-Videosystemen (BRUVs), Umwelt-DNA (eDNA) und Telemetrie bauen wir ein Biodiversitätsmonitoring am Sylter Außenriff auf. Die Ergebnisse helfen, Lebensräume zu bewerten und Schutzmaßnahmen zu begründen.</p>
+      <dl><dt>Start</dt><dd>11.11.2024 · Ende <span class="ph">ergänzen</span></dd>
+      <dt>Förderung</dt><dd>Bundesamt für Naturschutz (BfN)</dd>
+      <dt>Leitung</dt><dd>Jun.-Prof. Dr. Flemming Dahlke</dd>
+      <dt>Partner</dt><dd><span class="ph">ergänzen</span></dd></dl>
+    </article>
+    <article class="card sf">
+      <div class="kicker">Nord- &amp; Ostsee · Schutzkonzepte</div>
+      <h3>SchuFi</h3>
+      <p>SchuFi entwickelt Schutzkonzepte und Managementempfehlungen für nicht-kommerziell genutzte Fischarten in der deutschen AWZ. Wir erfassen die Artenvielfalt in den Naturschutzgebieten Doggerbank, Borkum Riffgrund und Pommersche Bucht – Rönnebank, untersuchen Raumnutzung, Larven und Nahrungsnetze und speisen alles in Ökosystemmodelle ein. Das Projekt unterstützt Meeresstrategie-Rahmenrichtlinie, FFH-Richtlinie und EU-Biodiversitätsstrategie 2030.</p>
+      <dl><dt>Laufzeit</dt><dd>01.09.2025 – 31.12.2029</dd>
+      <dt>Förderung</dt><dd>BfN, Meeresnaturschutzkomponente (FKZ 352520010A-C)</dd>
+      <dt>Koordination</dt><dd>Universität Hamburg</dd>
+      <dt>Partner</dt><dd>GEOMAR Kiel, Universität Rostock</dd></dl>
+    </article>
+  </div>
+</div></section>
+
+<section id="arbeit" class="alt"><div class="w">
+  <h2>Arbeitsgebiete</h2>
+  <p class="lead">Was wir auf See und im Labor tun.</p>
+  <div class="meth" id="meth"></div>
+</div></section>
+
+<section id="team"><div class="w">
+  <h2>Team</h2>
+  <p class="lead">Wissenschaftlerinnen und Wissenschaftler am Institut für marine Ökosystem- und Fischereiwissenschaften (IMF) der Universität Hamburg.</p>
+  <div class="filters" role="group" aria-label="Team filtern">
+    <button type="button" data-f="alle" aria-pressed="true">Alle</button>
+    <button type="button" data-f="NikoFin" aria-pressed="false">NikoFin</button>
+    <button type="button" data-f="SchuFi" aria-pressed="false">SchuFi</button>
+  </div>
+  <div class="team" id="teamlist"></div>
+  <p class="draft">Angaben laut Mitarbeiterseiten der Universität Hamburg. Gelb markiert: Projektzuordnung oder Rolle noch offen.</p>
+</div></section>
+
+<section id="angebote" class="alt"><div class="w">
+  <h2>Mitmachen: Abschlussarbeiten und Stellen</h2>
+  <p class="lead">Du studierst Biologie, Meereswissenschaften oder Data Science und willst mit auf See? Hier findest du aktuelle Angebote.</p>
+  <div class="g">
+    <div class="card offer"><div class="kicker">Masterarbeit</div><h3><span class="ph">Thema ergänzen</span></h3><p><span class="ph">Kurzbeschreibung, Voraussetzungen, Beginn, Betreuung</span></p></div>
+    <div class="card offer"><div class="kicker">Bachelorarbeit</div><h3><span class="ph">Thema ergänzen</span></h3><p><span class="ph">Kurzbeschreibung, Voraussetzungen, Beginn, Betreuung</span></p></div>
+    <div class="card offer"><div class="kicker">HiWi · Mitfahrt auf Forschungsreisen</div><h3><span class="ph">Angebot ergänzen</span></h3><p><span class="ph">Umfang, Zeitraum, Bewerbungsweg</span></p></div>
+  </div>
+  <p style="margin-top:24px">Interesse? Schreib uns mit kurzem Anschreiben und Studienschwerpunkt, siehe <a href="#kontakt">Kontakt</a>.</p>
+</div></section>
+
+<section id="ausblick"><div class="w">
+  <h2>Ausblick</h2>
+  <p class="lead">Vom ersten Video am Meeresgrund zu Empfehlungen für den Meeresnaturschutz.</p>
+  <div class="steps">
+    <div class="st"><b>2024 – 2025</b><p>Start NikoFin, Aufbau des Monitorings mit BRUVs und eDNA am Sylter Außenriff. Start SchuFi im Herbst 2025.</p></div>
+    <div class="st"><b>2026 – 2027</b><p>Forschungsfahrten in die Schutzgebiete, Telemetrie, Auswertung von Plankton- und Larvenproben. <span class="ph">Fahrten ergänzen</span></p></div>
+    <div class="st"><b>2028 – 2029</b><p>Daten in Nahrungsnetz- und Ökosystemmodelle, Schutz- und Managementempfehlungen für das BfN.</p></div>
+    <div class="st"><b>Danach</b><p><span class="ph">Anschlussvorhaben, dauerhaftes Monitoring, Datenportal</span></p></div>
+  </div>
+</div></section>
+</main>
+
+<footer id="kontakt"><div class="w">
+  <div><h4>Kontakt</h4>Universität Hamburg<br>Institut für marine Ökosystem- und Fischereiwissenschaften (IMF)<br>Große Elbstraße 133<br>22767 Hamburg</div>
+  <div><h4>Ansprechperson</h4>Jun.-Prof. Dr. Flemming Dahlke<br>flemming.dahlke@uni-hamburg.de<br>+49 40 42838-6600</div>
+  <div><h4>Förderung</h4>Gefördert durch das Bundesamt für Naturschutz (BfN).<br><a href="https://www.uni-hamburg.de/impressum.html">Impressum</a> · <a href="https://www.uni-hamburg.de/datenschutz.html">Datenschutz</a></div>
+</div></footer>
+
+<script>
+{
+const U='https://www.biologie.uni-hamburg.de/forschung/';
+const mod=U+'marine-oekosystemdynamik/mitarbeiter/', omr=U+'oekologie-mariner-ressourcen/mitarbeiter/';
+const team=[
+ {n:'Prof. Dr. Christian Möllmann',r:'Stellv. Geschäftsführender Direktor, Marine Ökosystemdynamik',f:'Wie Klimawandel und Fischerei marine Ökosysteme verändern; ökosystembasiertes Management',p:[],u:mod+'moellmann-christian.html'},
+ {n:'Jun.-Prof. Dr. Flemming Dahlke',r:'Leitung Nachwuchsgruppe Ökologie lebender mariner Ressourcen',f:'Projektleitung NikoFin',p:['NikoFin'],u:omr+'dahlke-flemming.html'},
+ {n:'Dr. Arne M. Malzahn',r:'Senior Scientist',f:'Larvenfischökologie, Plankton, Nahrungsnetze',p:[],u:mod+'malzahn-arne.html'},
+ {n:'Dr. Elena Hauten',r:'Postdoktorandin',f:'Fische in Nordsee und Ästuaren, nicht-invasives Monitoring, stabile Isotope',p:['NikoFin'],u:mod+'hauten-elena.html'},
+ {n:'Dr. Paulina Urban',r:'Postdoktorandin',f:'Umwelt-DNA (eDNA) in Fischerei- und Biodiversitätsforschung',p:[],u:omr+'urban-paulina.html'},
+ {n:'Dr. René Klein-Plonus',r:'Postdoktorand',f:'Machine Learning: automatische Artbestimmung in Unterwasservideos',p:['NikoFin'],u:mod+'plonus-rene.html'},
+ {n:'Anton Höper',r:'Doktorand',f:'Ichthyoplankton, stabile Isotope, Nahrungsnetze',p:['SchuFi'],u:mod+'hoeper-anton.html'},
+ {n:'Luka Gruse',r:'Doktorandin',f:'eDNA-Biodiversität eines Nordsee-Schutzgebiets, mit dem BfN',p:[],u:omr+'gruse-luka.html'},
+ {n:'Raphael Koll',r:'Doktorand',f:'Molekulare Stressreaktionen und Populationsgenetik bei Fischen',p:[],u:omr+'koll-raphael.html'},
+ {n:'Tobias Reßing',r:'Doktorand',f:'Nachhaltige Fischerei und Fanggeräte',p:[],u:mod+'ressing-tobias.html'},
+ {n:'Hanna Robitschko',r:'',f:'',p:[],u:''},
+ {n:'Helena Henschen',r:'',f:'',p:[],u:''},
+ {n:'Kilian Huß',r:'',f:'',p:[],u:''}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>n.replace(/(Prof\.|Jun\.-|Dr\.|M\.)\s*/g,'').split(' ').map(x=>x[0]).join('').slice(0,2);
+const ph=t=>`<span class="ph">${t}</span>`;
+const list=document.getElementById('teamlist');
+function draw(f){
+ list.innerHTML=team.filter(m=>f==='alle'||m.p.includes(f)).map(m=>`<div class="p"><div class="av">${esc(ini(m.n))}</div><div>
+  <h4>${esc(m.n)}</h4><div class="r">${m.r?esc(m.r):ph('Rolle ergänzen')}</div>
+  <div class="f">${m.f?esc(m.f):ph('Schwerpunkt ergänzen')}</div>
+  <div class="tags">${m.p.length?m.p.map(x=>`<span class="t ${x==='SchuFi'?'sf':''}">${x}</span>`).join(''):ph('Projekt?')}</div>
+  ${m.u?`<a href="${esc(m.u)}">Profil an der UHH</a>`:''}</div></div>`).join('');
+}
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f);}));
+draw('alle');
+
+const ic={
+ cam:'<rect x="6" y="14" width="24" height="18" rx="3"/><path d="M30 19l10-5v18l-10-5z"/>',
+ dna:'<path d="M12 4c0 12 20 12 20 24s-20 12-20 12M32 4c0 12-20 12-20 24s20 12 20 12M14 12h16M14 36h16M16 24h12"/>',
+ tag:'<path d="M6 22c6-8 18-8 26 0-8 8-20 8-26 0z"/><path d="M32 22l8-6v12z"/><circle cx="18" cy="21" r="3"/>',
+ net:'<ellipse cx="22" cy="8" rx="14" ry="4"/><path d="M8 8l10 30h8l10-30"/>',
+ web:'<circle cx="22" cy="10" r="5"/><circle cx="10" cy="34" r="5"/><circle cx="34" cy="34" r="5"/><path d="M19 14l-6 15M25 14l6 15M15 34h14"/>',
+ map:'<path d="M4 10l12-4 12 4 12-4v28l-12 4-12-4-12 4z"/><path d="M16 6v28M28 10v28"/>'};
+const meth=[
+ ['cam','Unterwasservideo &amp; KI','Beköderte Kamerasysteme (BRUVs) am Meeresgrund, automatische Artbestimmung mit Machine Learning.'],
+ ['dna','Umwelt-DNA','Artnachweis über DNA-Spuren im Meerwasser: ohne Fang, auch für seltene Arten.'],
+ ['tag','Telemetrie','Akustische Sender und Datenlogger zeigen, wie Fische Schutzgebiete nutzen.'],
+ ['net','Eier &amp; Larven','Planktonnetze erfassen Verteilung und Zustand von Fischeiern und -larven.'],
+ ['web','Nahrungsnetze &amp; Modelle','Stabile Isotope und Ökosystemmodelle für südliche Nordsee und westliche Ostsee.'],
+ ['map','Schutzkonzepte','Aus den Daten werden Empfehlungen für das Management der Meeresschutzgebiete.']];
+document.getElementById('meth').innerHTML=meth.map(([i,h,p])=>`<div class="card"><svg viewBox="0 0 44 44" fill="none" stroke="#0d5c86" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><div><h4>${h}</h4><p>${p}</p></div></div>`).join('');
+}
+</script>
+</body>
+</html>
